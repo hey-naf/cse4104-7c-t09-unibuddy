@@ -5,12 +5,13 @@
 CSE 4104 · Software Development III · Section 7C · Fall 2026
 Northern University of Business and Technology, Khulna
 
-![status](https://img.shields.io/badge/status-week%2002%20proposal-17365D)
+![status](https://img.shields.io/badge/status-week%2004%20system%20design-17365D)
 ![course](https://img.shields.io/badge/CSE%204104-Software%20Development%20III-2E7D6B)
 
-> **Status:** Week 2: project proposal and team information sheet submitted. There is no
-> application code yet. This repository holds the project definition, research, and
-> documentation. The build starts in Week 6, following the course schedule.
+> **Status:** Week 4: system design and software architecture submitted. Requirements,
+> architecture, ER diagram, use case model, activity diagram and API contract are fixed.
+> There is no application code yet. The build starts in Week 6, following the course
+> schedule.
 
 ---
 
@@ -39,6 +40,12 @@ handed in, not only what was built.
 | 1 | Team formation and initial project idea | `documentation/02-week01-submission.pdf` |
 | 2 | Project proposal | `documentation/03-week02-proposal.pdf` |
 | 2 | Team information sheet | `documentation/04-week02-team-info.pdf` |
+| 3 | Software Requirement Specification | `documentation/05-week03-srs.pdf` |
+| 3 | Use case diagram | `documentation/06-week03-usecase-diagram.pdf` |
+| 3 | ER diagram | `documentation/07-week03-er-diagram.pdf` |
+| 3 | Architecture diagram | `documentation/08-week03-architecture-diagram.pdf` |
+| 4 | System design and software architecture | `documentation/09-week04-system-design.pdf` |
+| 4 | Activity diagram, AI question answering | `documentation/10-week04-activity-diagram.pdf` |
 
 ---
 
@@ -115,7 +122,7 @@ project's direction:
 
 | Layer | Choice | Why |
 |---|---|---|
-| Frontend | React 18 + Vite, Tailwind CSS | Component model suits a dashboard; fast builds; responsive without hand-written CSS |
+| Frontend | Plain HTML, CSS and JavaScript | No build step and no framework to learn. The team is confident in browser JavaScript, and handbook section 39 permits any stack |
 | Backend | Node.js + Express | One language across the stack; direct access to AI SDKs |
 | Database | PostgreSQL on Supabase | Relational fits courses → assignments → documents; `pgvector` stores embeddings in the same database |
 | AI | Google Gemini API (chat + embeddings) | Multimodal, usable free tier, generous context window; OpenAI kept as a fallback behind one interface |
@@ -131,7 +138,7 @@ project's direction:
 
 ```
 .
-├── frontend/          React application
+├── frontend/          Static HTML, CSS and JavaScript
 ├── backend/           Express API server
 ├── database/          Schema, migrations, seed data
 ├── documentation/     Project vision, SRS, design, final report
@@ -208,10 +215,10 @@ Not `update`, `done`, `work`, or `final`.
 | Weeks | Milestone |
 |---|---|
 | 1-2 | Idea, research, proposal, repository setup (complete) |
-| 3-4 | SRS, architecture, ER diagram, API contract |
+| 3-4 | SRS, architecture, ER diagram, API contract (complete) |
 | 5 | Figma wireframes for the four core screens |
 | 6 | Backend: auth, schema, CRUD APIs |
-| 7 | Frontend: React app on live APIs |
+| 7 | Frontend: browser app on live APIs |
 | 8 | AI: ingestion, chunking, embeddings, retrieval, cited answers |
 | 9 | Feature completion against the course checklist |
 | 10 | Testing: functional, API, UI, AI-response quality |
