@@ -5,13 +5,13 @@
 CSE 4104 · Software Development III · Section 7C · Fall 2026
 Northern University of Business and Technology, Khulna
 
-![status](https://img.shields.io/badge/status-week%2004%20system%20design-17365D)
+![status](https://img.shields.io/badge/status-week%2005%20ui%2Fux%20design-17365D)
 ![course](https://img.shields.io/badge/CSE%204104-Software%20Development%20III-2E7D6B)
 
-> **Status:** Week 4: system design and software architecture submitted. Requirements,
-> architecture, ER diagram, use case model, activity diagram and API contract are fixed.
-> There is no application code yet. The build starts in Week 6, following the course
-> schedule.
+> **Status:** Week 5: UI/UX design, user flow and development planning are prepared.
+> Requirements, architecture, ER diagram, use case model, activity diagram and API
+> contract are fixed. There is no application code yet. The build starts in Week 6,
+> following the course schedule.
 
 ---
 
@@ -46,6 +46,10 @@ handed in, not only what was built.
 | 3 | Architecture diagram | `documentation/08-week03-architecture-diagram.pdf` |
 | 4 | System design and software architecture | `documentation/09-week04-system-design.pdf` |
 | 4 | Activity diagram, AI question answering | `documentation/10-week04-activity-diagram.pdf` |
+| 5 | Week 5 combined design package | `design/week05-submission/CSE4104-7C-T09_Week05-Combined.docx` |
+| 5 | UI/UX design document | `design/week05-submission/CSE4104-7C-T09_UIDesign.docx` |
+| 5 | User flow document | `design/week05-submission/CSE4104-7C-T09_UserFlow.docx` |
+| 5 | Development plan | `design/week05-submission/CSE4104-7C-T09_DevelopmentPlan.docx` |
 
 ---
 
@@ -125,7 +129,7 @@ project's direction:
 | Frontend | Plain HTML, CSS and JavaScript | No build step and no framework to learn. The team is confident in browser JavaScript, and handbook section 39 permits any stack |
 | Backend | Node.js + Express | One language across the stack; direct access to AI SDKs |
 | Database | PostgreSQL on Supabase | Relational fits courses → assignments → documents; `pgvector` stores embeddings in the same database |
-| AI | Google Gemini API (chat + embeddings) | Multimodal, usable free tier, generous context window; OpenAI kept as a fallback behind one interface |
+| AI | OpenRouter for generation, Google Gemini for embeddings | Matches the SRS and progress document; OpenAI kept as a fallback behind one interface |
 | Retrieval | Chunking + `pgvector` similarity search | Grounds answers in the student's own material and yields page numbers for citation |
 | Auth | JWT + bcrypt | Named in the course handbook; stateless sessions, unrecoverable passwords |
 | File storage | Supabase Storage (private bucket) | Uploaded handouts are personal; per-user access policies |
@@ -142,6 +146,7 @@ project's direction:
 ├── backend/           Express API server
 ├── database/          Schema, migrations, seed data
 ├── documentation/     Project vision, SRS, design, final report
+├── design/            UI concept sheets, user flow and Week 5 documents
 ├── testing/           Test plans, test cases, bug reports
 ├── screenshots/       UI captures for the README and submissions
 ├── presentation/      Slide decks and demo assets
@@ -216,7 +221,7 @@ Not `update`, `done`, `work`, or `final`.
 |---|---|
 | 1-2 | Idea, research, proposal, repository setup (complete) |
 | 3-4 | SRS, architecture, ER diagram, API contract (complete) |
-| 5 | Figma wireframes for the four core screens |
+| 5 | UI/UX screens, user flow and development plan (complete) |
 | 6 | Backend: auth, schema, CRUD APIs |
 | 7 | Frontend: browser app on live APIs |
 | 8 | AI: ingestion, chunking, embeddings, retrieval, cited answers |
@@ -233,7 +238,12 @@ _No live deployment yet._ Link will be added in Week 11.
 
 ## Screenshots
 
-_No interface yet._ Captures will be added as screens are built.
+Week 5 produced twelve UI comparison sheets in `design/ui-concept-sheets/png/`: six screens
+(Home, Register, Dashboard, Profile, AI and Admin) in mobile and desktop layouts, each shown
+in five clean visual directions. The user flow diagram is `design/ui-concept-sheets/png/user-flow.png`.
+
+The final screenshots will be exported after the theme is selected and inserted into the
+Week 5 documents in `design/week05-submission/`.
 
 ---
 
