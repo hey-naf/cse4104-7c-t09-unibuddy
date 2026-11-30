@@ -242,8 +242,9 @@ Week 5 produced twelve UI comparison sheets in `design/ui-concept-sheets/png/`: 
 (Home, Register, Dashboard, Profile, AI and Admin) in mobile and desktop layouts, each shown
 in five clean visual directions. The user flow diagram is `design/ui-concept-sheets/png/user-flow.png`.
 
-The final screenshots will be exported after the theme is selected and inserted into the
-Week 5 documents in `design/week05-submission/`.
+The selected theme is **Slate and Teal**. The twelve final screenshots are in
+`design/ui-concept-sheets/png-final/` and are inserted into the Week 5 documents in
+`design/week05-submission/`.
 
 ---
 
