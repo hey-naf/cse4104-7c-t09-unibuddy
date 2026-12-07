@@ -1,0 +1,558 @@
+{
+  "generatedAt": "2026-12-07T05:23:32.747Z",
+  "baseUrl": "http://localhost:5000",
+  "total": 30,
+  "passed": 30,
+  "cases": [
+    {
+      "name": "Health check",
+      "method": "GET",
+      "endpoint": "/health",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "status": "ok",
+        "service": "unibuddy-api",
+        "database": "sqlite"
+      }
+    },
+    {
+      "name": "Register a student",
+      "method": "POST",
+      "endpoint": "/auth/register",
+      "request": {
+        "fullName": "Smoke Tester",
+        "email": "smoke-1796621011824@unibuddy.test",
+        "password": "***"
+      },
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "response": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0Iiwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTY2MjEwMTIsImV4cCI6MTc5NjcwNzQxMn0.fRASSgO8zZd8jJdeAx-YAtGCPCOp2xjQUfXkEWp-cDU",
+        "expiresAt": "2026-12-08T05:23:32.000Z",
+        "user": {
+          "id": 4,
+          "fullName": "Smoke Tester",
+          "email": "smoke-1796621011824@unibuddy.test",
+          "role": "student",
+          "university": null,
+          "department": null,
+          "semester": null,
+          "preferredLanguage": "en",
+          "createdAt": "2026-12-07 05:23:32"
+        }
+      }
+    },
+    {
+      "name": "Duplicate email is rejected",
+      "method": "POST",
+      "endpoint": "/auth/register",
+      "request": {
+        "fullName": "Smoke Tester",
+        "email": "smoke-1796621011824@unibuddy.test",
+        "password": "***"
+      },
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "response": {
+        "error": {
+          "code": "CONFLICT",
+          "message": "An account with this email already exists.",
+          "field": "email"
+        }
+      }
+    },
+    {
+      "name": "Weak password is rejected",
+      "method": "POST",
+      "endpoint": "/auth/register",
+      "request": {
+        "fullName": "Smoke Tester",
+        "email": "weak-1796621011824@unibuddy.test",
+        "password": "***"
+      },
+      "expectedStatus": 422,
+      "actualStatus": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "password must be 8-128 characters long.",
+          "field": "password"
+        }
+      }
+    },
+    {
+      "name": "Login with correct credentials",
+      "method": "POST",
+      "endpoint": "/auth/login",
+      "request": {
+        "email": "smoke-1796621011824@unibuddy.test",
+        "password": "***"
+      },
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0Iiwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTY2MjEwMTIsImV4cCI6MTc5NjcwNzQxMn0.fRASSgO8zZd8jJdeAx-YAtGCPCOp2xjQUfXkEWp-cDU",
+        "expiresAt": "2026-12-08T05:23:32.000Z",
+        "user": {
+          "id": 4,
+          "fullName": "Smoke Tester",
+          "email": "smoke-1796621011824@unibuddy.test",
+          "role": "student",
+          "university": null,
+          "department": null,
+          "semester": null,
+          "preferredLanguage": "en",
+          "createdAt": "2026-12-07 05:23:32"
+        }
+      }
+    },
+    {
+      "name": "Login with wrong password is rejected",
+      "method": "POST",
+      "endpoint": "/auth/login",
+      "request": {
+        "email": "smoke-1796621011824@unibuddy.test",
+        "password": "***"
+      },
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "response": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "Email or password is incorrect.",
+          "field": null
+        }
+      }
+    },
+    {
+      "name": "Protected route without token is rejected",
+      "method": "GET",
+      "endpoint": "/profile",
+      "request": null,
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "response": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "Authentication is required.",
+          "field": null
+        }
+      }
+    },
+    {
+      "name": "Identify current token holder",
+      "method": "GET",
+      "endpoint": "/auth/me",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "user": {
+          "id": 4,
+          "role": "student"
+        }
+      }
+    },
+    {
+      "name": "Read own profile",
+      "method": "GET",
+      "endpoint": "/profile",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "id": 4,
+        "fullName": "Smoke Tester",
+        "email": "smoke-1796621011824@unibuddy.test",
+        "role": "student",
+        "university": null,
+        "department": null,
+        "semester": null,
+        "preferredLanguage": "en",
+        "createdAt": "2026-12-07 05:23:32"
+      }
+    },
+    {
+      "name": "Update profile",
+      "method": "PUT",
+      "endpoint": "/profile",
+      "request": {
+        "university": "NUBT Khulna",
+        "department": "CSE",
+        "semester": "Fall 2026",
+        "preferredLanguage": "en"
+      },
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "id": 4,
+        "fullName": "Smoke Tester",
+        "email": "smoke-1796621011824@unibuddy.test",
+        "role": "student",
+        "university": "NUBT Khulna",
+        "department": "CSE",
+        "semester": "Fall 2026",
+        "preferredLanguage": "en",
+        "createdAt": "2026-12-07 05:23:32"
+      }
+    },
+    {
+      "name": "Invalid language is rejected",
+      "method": "PUT",
+      "endpoint": "/profile",
+      "request": {
+        "preferredLanguage": "fr"
+      },
+      "expectedStatus": 422,
+      "actualStatus": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "preferredLanguage must be one of: en, bn.",
+          "field": "preferredLanguage"
+        }
+      }
+    },
+    {
+      "name": "Create a course",
+      "method": "POST",
+      "endpoint": "/courses",
+      "request": {
+        "courseCode": "CSE4104",
+        "courseTitle": "Software Development III",
+        "section": "7C",
+        "instructor": "Md. Riaz Mahmud",
+        "semester": "Fall 2026"
+      },
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "response": {
+        "course": {
+          "id": 4,
+          "courseCode": "CSE4104",
+          "courseTitle": "Software Development III",
+          "section": "7C",
+          "instructor": "Md. Riaz Mahmud",
+          "semester": "Fall 2026",
+          "createdAt": "2026-12-07 05:23:32"
+        }
+      }
+    },
+    {
+      "name": "Duplicate course is rejected",
+      "method": "POST",
+      "endpoint": "/courses",
+      "request": {
+        "courseCode": "CSE4104",
+        "courseTitle": "Duplicate",
+        "semester": "Fall 2026"
+      },
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "response": {
+        "error": {
+          "code": "CONFLICT",
+          "message": "This course already exists for that semester.",
+          "field": "courseCode"
+        }
+      }
+    },
+    {
+      "name": "List courses",
+      "method": "GET",
+      "endpoint": "/courses",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "courses": [
+          {
+            "id": 4,
+            "courseCode": "CSE4104",
+            "courseTitle": "Software Development III",
+            "section": "7C",
+            "instructor": "Md. Riaz Mahmud",
+            "semester": "Fall 2026",
+            "createdAt": "2026-12-07 05:23:32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read one course",
+      "method": "GET",
+      "endpoint": "/courses/4",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "course": {
+          "id": 4,
+          "courseCode": "CSE4104",
+          "courseTitle": "Software Development III",
+          "section": "7C",
+          "instructor": "Md. Riaz Mahmud",
+          "semester": "Fall 2026",
+          "createdAt": "2026-12-07 05:23:32"
+        }
+      }
+    },
+    {
+      "name": "Another student's course is hidden",
+      "method": "GET",
+      "endpoint": "/courses/999999",
+      "request": null,
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "response": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "No such Course.",
+          "field": null
+        }
+      }
+    },
+    {
+      "name": "Create an assessment",
+      "method": "POST",
+      "endpoint": "/courses/4/assessments",
+      "request": {
+        "title": "Week 6 backend submission",
+        "type": "assignment",
+        "dueAt": "2026-12-09T05:23:32.635Z",
+        "priority": "high",
+        "marks": 20
+      },
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "response": {
+        "assessment": {
+          "id": 5,
+          "courseId": 4,
+          "title": "Week 6 backend submission",
+          "type": "assignment",
+          "dueAt": "2026-12-09T05:23:32.635Z",
+          "priority": "high",
+          "status": "pending",
+          "marks": 20,
+          "createdAt": "2026-12-07 05:23:32"
+        }
+      }
+    },
+    {
+      "name": "List assessments",
+      "method": "GET",
+      "endpoint": "/courses/4/assessments",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "assessments": [
+          {
+            "id": 5,
+            "courseId": 4,
+            "title": "Week 6 backend submission",
+            "type": "assignment",
+            "dueAt": "2026-12-09T05:23:32.635Z",
+            "priority": "high",
+            "status": "pending",
+            "marks": 20,
+            "createdAt": "2026-12-07 05:23:32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invalid assessment type is rejected",
+      "method": "POST",
+      "endpoint": "/courses/4/assessments",
+      "request": {
+        "title": "Bad type",
+        "type": "party",
+        "dueAt": "2026-12-07T05:23:32.651Z"
+      },
+      "expectedStatus": 422,
+      "actualStatus": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "type must be one of: assignment, quiz, exam.",
+          "field": "type"
+        }
+      }
+    },
+    {
+      "name": "Move assessment status",
+      "method": "PATCH",
+      "endpoint": "/assessments/5/status",
+      "request": {
+        "status": "submitted"
+      },
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "assessment": {
+          "id": 5,
+          "courseId": 4,
+          "title": "Week 6 backend submission",
+          "type": "assignment",
+          "dueAt": "2026-12-09T05:23:32.635Z",
+          "priority": "high",
+          "status": "submitted",
+          "marks": 20,
+          "createdAt": "2026-12-07 05:23:32"
+        }
+      }
+    },
+    {
+      "name": "Update assessment",
+      "method": "PUT",
+      "endpoint": "/assessments/5",
+      "request": {
+        "title": "Week 6 backend submission (updated)",
+        "priority": "medium"
+      },
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "assessment": {
+          "id": 5,
+          "courseId": 4,
+          "title": "Week 6 backend submission (updated)",
+          "type": "assignment",
+          "dueAt": "2026-12-09T05:23:32.635Z",
+          "priority": "medium",
+          "status": "submitted",
+          "marks": 20,
+          "createdAt": "2026-12-07 05:23:32"
+        }
+      }
+    },
+    {
+      "name": "Delete assessment",
+      "method": "DELETE",
+      "endpoint": "/assessments/5",
+      "request": null,
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "response": ""
+    },
+    {
+      "name": "List course documents",
+      "method": "GET",
+      "endpoint": "/courses/4/documents",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "documents": []
+      }
+    },
+    {
+      "name": "Upload a PDF",
+      "method": "POST",
+      "endpoint": "/courses/4/documents",
+      "request": "multipart/form-data: week6-sample.pdf (10 KB)",
+      "expectedStatus": 202,
+      "actualStatus": 202,
+      "response": {
+        "document": {
+          "id": 2,
+          "courseId": 4,
+          "fileName": "week6-sample.pdf",
+          "mimeType": "application/pdf",
+          "pageCount": 0,
+          "status": "uploaded",
+          "error": null,
+          "createdAt": "2026-12-07 05:23:32"
+        },
+        "jobId": "ingest-document-2"
+      }
+    },
+    {
+      "name": "Read uploaded document status",
+      "method": "GET",
+      "endpoint": "/documents/2/status",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "status": "uploaded",
+        "pages": 0,
+        "chunks": 0,
+        "error": null,
+        "note": "Text extraction and embeddings are scheduled for Week 8; uploads are stored and listed now."
+      }
+    },
+    {
+      "name": "Delete uploaded document",
+      "method": "DELETE",
+      "endpoint": "/documents/2",
+      "request": null,
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "response": ""
+    },
+    {
+      "name": "Dashboard aggregates counts",
+      "method": "GET",
+      "endpoint": "/dashboard",
+      "request": null,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "counts": {
+          "courses": 1,
+          "assessments": 0,
+          "documents": 0
+        },
+        "dueThisWeek": [],
+        "recentDocuments": []
+      }
+    },
+    {
+      "name": "AI endpoint fails explicitly until Week 8",
+      "method": "POST",
+      "endpoint": "/ai/ask",
+      "request": {
+        "courseId": 4,
+        "question": "What is due this week?"
+      },
+      "expectedStatus": 501,
+      "actualStatus": 501,
+      "response": {
+        "error": {
+          "code": "AI_NOT_CONFIGURED",
+          "message": "Grounded question answering is scheduled for Week 8 once provider keys are available.",
+          "field": null
+        }
+      }
+    },
+    {
+      "name": "Logout is acknowledged",
+      "method": "POST",
+      "endpoint": "/auth/logout",
+      "request": null,
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "response": ""
+    },
+    {
+      "name": "Unknown route uses the error envelope",
+      "method": "GET",
+      "endpoint": "/does-not-exist",
+      "request": null,
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "response": {
+        "error": {
+          "code": "ROUTE_NOT_FOUND",
+          "message": "No such endpoint.",
+          "field": null
+        }
+      }
+    }
+  ]
+}
