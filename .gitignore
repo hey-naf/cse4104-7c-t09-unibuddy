@@ -43,6 +43,11 @@ __pycache__/
 .venv/
 venv/
 
+# local Week 6 database and uploaded files
+database/*.sqlite
+database/*.sqlite-*
+backend/uploads/
+
 # misc
 .cache/
 tmp/

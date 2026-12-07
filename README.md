@@ -5,13 +5,13 @@
 CSE 4104 · Software Development III · Section 7C · Fall 2026
 Northern University of Business and Technology, Khulna
 
-![status](https://img.shields.io/badge/status-week%2005%20ui%2Fux%20design-17365D)
+![status](https://img.shields.io/badge/status-week%2006%20backend-17365D)
 ![course](https://img.shields.io/badge/CSE%204104-Software%20Development%20III-2E7D6B)
 
-> **Status:** Week 5: UI/UX design, user flow and development planning are prepared.
-> Requirements, architecture, ER diagram, use case model, activity diagram and API
-> contract are fixed. There is no application code yet. The build starts in Week 6,
-> following the course schedule.
+> **Status:** Week 6: a working Express API with JWT/bcrypt authentication, the eight-table
+> database, course and assessment CRUD, PDF upload and per-user error handling. 30 API
+> smoke checks pass. AI generation remains scheduled for Week 8; `POST /api/ai/ask`
+> returns an explicit 501 until provider keys are available.
 
 ---
 
@@ -99,12 +99,12 @@ UniBuddy would be a to-do list. That is the test we used to decide what this pro
 
 ### First working release (V1)
 
-- [ ] Registration, login, and logout with private per-user data
-- [ ] Student profile: university, department, semester
-- [ ] Course management (add / edit / delete)
-- [ ] Assignment, quiz, and exam tracking with deadlines and status
-- [ ] Dashboard showing what is due this week
-- [ ] Upload lecture PDFs, organised by course
+- [x] Registration, login, and logout with private per-user data
+- [x] Student profile: university, department, semester
+- [x] Course management (add / edit / delete)
+- [x] Assignment, quiz, and exam tracking with deadlines and status
+- [x] Dashboard showing what is due this week
+- [x] Upload lecture PDFs, organised by course (text extraction and embeddings follow in Week 8)
 - [ ] **AI question answering grounded in uploaded documents, with page references**
 - [ ] Responsive layout for desktop, tablet, and mobile
 - [ ] Persistent storage of all data
@@ -144,7 +144,8 @@ project's direction:
 .
 ├── frontend/          Static HTML, CSS and JavaScript
 ├── backend/           Express API server
-├── database/          Schema, migrations, seed data
+├── database/          SQLite and PostgreSQL schemas, seed data
+├── postman/           Week 6 API collection
 ├── documentation/     Project vision, SRS, design, final report
 ├── design/            UI concept sheets, user flow and Week 5 documents
 ├── testing/           Test plans, test cases, bug reports
@@ -157,22 +158,25 @@ project's direction:
 
 ## Getting started
 
-> Not yet runnable. The application is built from Week 6. This section is filled in as
-> each part lands.
-
-Planned setup once the backend exists:
+The backend runs locally with SQLite today. A PostgreSQL/Supabase connection can be used
+later by changing `DB_DRIVER` and `DATABASE_URL`; the API code does not change.
 
 ```bash
 git clone https://github.com/hey-naf/cse4104-7c-t09-unibuddy.git
-cd cse4104-7c-t09-unibuddy
-
-# backend
-cd backend && npm install && cp .env.example .env   # then fill in .env
+cd cse4104-7c-t09-unibuddy/backend
+npm install
+cp .env.example .env          # then set JWT_SECRET and DB_DRIVER=sqlite
+npm run seed                  # optional demo account and sample rows
 npm run dev
 
-# frontend (separate terminal)
-cd frontend && npm install && npm run dev
+# API smoke test, in a second terminal
+API_BASE_URL=http://localhost:5000 node tests/smoke.js
 ```
+
+Demo seed login: `demo@unibuddy.test` / `Demo12345!` (development only).
+
+Health check: `GET http://localhost:5000/api/health`. Full request list:
+`postman/CSE4104-7C-T09_APICollection.json`.
 
 ### Environment variables
 
@@ -180,7 +184,9 @@ Copy `.env.example` to `.env` and fill in real values. **Never commit `.env`.**
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
+| `DB_DRIVER` | `sqlite` (default) or `postgres` |
+| `DATABASE_URL` | PostgreSQL connection string, required when `DB_DRIVER=postgres` |
+| `SQLITE_FILE` | Filename in `database/` for the local database |
 | `JWT_SECRET` | Signing key for auth tokens |
 | `GEMINI_API_KEY` | AI provider key |
 | `SUPABASE_URL` / `SUPABASE_SERVICE_KEY` | File storage |
@@ -222,7 +228,7 @@ Not `update`, `done`, `work`, or `final`.
 | 1-2 | Idea, research, proposal, repository setup (complete) |
 | 3-4 | SRS, architecture, ER diagram, API contract (complete) |
 | 5 | UI/UX screens, user flow and development plan (complete) |
-| 6 | Backend: auth, schema, CRUD APIs |
+| 6 | Backend: auth, schema, CRUD APIs (complete) |
 | 7 | Frontend: browser app on live APIs |
 | 8 | AI: ingestion, chunking, embeddings, retrieval, cited answers |
 | 9 | Feature completion against the course checklist |
